@@ -8,7 +8,7 @@
 using namespace Aurie;
 using namespace YYTK;
 
-RValue GMLVarIndexMapGMLHash[1001];
+int GMLVarIndexMapGMLHash[1001];
 
 TRoutine origStructGetFromHashFunc;
 TRoutine origStructSetFromHashFunc;
@@ -204,7 +204,7 @@ void initHooks()
 		DbgPrintEx(LOG_SEVERITY_ERROR, "Failed to register callback for %s", "gml_Script_TakeDamage@gml_Object_obj_Obstacle2_Create_0");
 		return;
 	}
-	if (!AurieSuccess(callbackManagerInterfacePtr->RegisterScriptFunctionCallback(MODNAME, "gml_Script_ApplyOnHitEffects@gml_Object_obj_BaseMob_Create_0", nullptr, nullptr, nullptr)))
+	if (!AurieSuccess(callbackManagerInterfacePtr->RegisterScriptFunctionCallback(MODNAME, "gml_Script_ApplyOnHitEffects@gml_Object_obj_BaseMob_Create_0", ApplyOnHitEffectsBaseMobCreateBefore, ApplyOnHitEffectsBaseMobCreateAfter, nullptr)))
 	{
 		DbgPrintEx(LOG_SEVERITY_ERROR, "Failed to register callback for %s", "gml_Script_ApplyOnHitEffects@gml_Object_obj_BaseMob_Create_0");
 		return;
@@ -238,7 +238,7 @@ void initHooks()
 		{
 			DbgPrintEx(LOG_SEVERITY_ERROR, "Failed to get hash for %s", VariableNamesStringsArr[i]);
 		}
-		GMLVarIndexMapGMLHash[i] = std::move(g_ModuleInterface->CallBuiltin("variable_get_hash", { VariableNamesStringsArr[i] }));
+		GMLVarIndexMapGMLHash[i] = g_ModuleInterface->CallBuiltin("variable_get_hash", { VariableNamesStringsArr[i] }).ToInt32();
 	}
 	moduleInitStatus = AURIE_SUCCESS;
 }

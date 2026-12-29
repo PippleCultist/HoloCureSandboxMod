@@ -172,4 +172,24 @@ struct CallbackManagerInterface : AurieInterfaceBase
 	* Call this in the EVENT_RUNNER_INIT callback to register your initialization function for hooking and setting up variables.
 	*/
 	virtual void RegisterInitFunction(initFunc initFunction);
+
+	/*
+	* Call this to unregister the registered before/after routine for the code event
+	*/
+	virtual AurieStatus UnregisterCodeEventCallback(
+		IN const std::string& ModName,
+		IN const std::string& CodeEventName,
+		IN CodeEvent BeforeCodeEventRoutine,
+		IN CodeEvent AfterCodeEventRoutine
+	);
+
+	/*
+	* Call this to unregister the registered before/after routine for the script function
+	*/
+	virtual AurieStatus UnregisterScriptFunctionCallback(
+		IN const std::string& ModName,
+		IN const std::string& ScriptFunctionName,
+		IN PFUNC_YYGMLScript BeforeScriptFunctionRoutine,
+		IN PFUNC_YYGMLScript AfterScriptFunctionRoutine
+	);
 };

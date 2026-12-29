@@ -362,6 +362,28 @@ std::string curJSONFile;
 bool lastJSONFileMenuState = false;
 std::vector<std::string> jsonFileMenuList;
 
+void handleTakeDamage(trackTakeDamageData& curData, int count) {
+	if (ImGui::TreeNode((curData.attackID + "##" + std::to_string(count)).c_str()))
+	{
+		ImGui::Text(("original damage: " + std::to_string(curData.originalTakeDamage)).c_str());
+		ImGui::Text(("Pre ApplyOnHitEffects: " + std::to_string(curData.preApplyOnHitEffectDamage)).c_str());
+		for (auto& onHitEffectData : curData.onHitEffectList)
+		{
+			ImGui::Text(onHitEffectData.name.c_str());
+			ImGui::Text(("Before applying onHitEffect: " + std::to_string(onHitEffectData.beforeApplyDamage)).c_str());
+			ImGui::Text(("After applying onHitEffect: " + std::to_string(onHitEffectData.afterApplyDamage)).c_str());
+			int nextCount = 0;
+			for (auto& nextTakeDamageData : onHitEffectData.takeDamageList)
+			{
+				handleTakeDamage(nextTakeDamageData, nextCount);
+				nextCount++;
+			}
+			ImGui::Text(" ");
+		}
+		ImGui::TreePop();
+	}
+};
+
 void handleImGUI(CInstance* Self)
 {
 	ImGui::Begin("Editor - ");
@@ -619,19 +641,7 @@ void handleImGUI(CInstance* Self)
 		int count = 0;
 		for (auto& curData : takeDamageDataList)
 		{
-			if (ImGui::TreeNode((curData.attackID + "##" + std::to_string(count)).c_str()))
-			{
-				for (auto& onHitEffectData : curData.onHitEffectList)
-				{
-					if (ImGui::TreeNode((onHitEffectData.name + "##" + curData.attackID + std::to_string(count)).c_str()))
-					{
-						ImGui::Text(("Before applying onHitEffect: " + std::to_string(onHitEffectData.beforeApplyDamage)).c_str());
-						ImGui::Text(("After applying onHitEffect: " + std::to_string(onHitEffectData.afterApplyDamage)).c_str());
-						ImGui::TreePop();
-					}
-				}
-				ImGui::TreePop();
-			}
+			handleTakeDamage(curData, count);
 			count++;
 		}
 		ImGui::TreePop();
@@ -1548,6 +1558,8 @@ RValue& OnHitEffectScriptFunctionAfter(CInstance* Self, CInstance* Other, RValue
 {
 	int scriptFunctionIndex = -1;
 	callbackManagerInterfacePtr->GetCurrentScriptFunctionInfo(MODNAME, nullptr, scriptFunctionIndex);
+	// TODO: add a place holder onhiteffect in the before function
+//	a;
 	takeDamageStack.back().onHitEffectList.push_back(onHitEffectData(onHitEffectScriptFunctionIndexToNameMap[scriptFunctionIndex], Args[0]->ToDouble(), ReturnValue.ToDouble()));
 //	DbgPrintEx(LOG_SEVERITY_INFO, "running onHitEffect %s", onHitEffectScriptFunctionIndexToNameMap[scriptFunctionIndex].c_str());
 	return ReturnValue;

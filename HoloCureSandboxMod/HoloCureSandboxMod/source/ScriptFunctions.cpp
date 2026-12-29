@@ -107,19 +107,28 @@ RValue& TakeDamageBaseMobCreateBefore(CInstance* Self, CInstance* Other, RValue&
 		}
 	}
 	newTakeDamageData.attackID = attackID;
+	newTakeDamageData.originalTakeDamage = Args[0]->ToDouble();
 	takeDamageStack.push_back(newTakeDamageData);
 	return ReturnValue;
 }
 
 RValue& TakeDamageBaseMobCreateAfter(CInstance* Self, CInstance* Other, RValue& ReturnValue, int numArgs, RValue** Args)
 {
-	takeDamageDataList.push_back(takeDamageStack.back());
+	if (takeDamageStack.size() > 1)
+	{
+		takeDamageStack[takeDamageStack.size() - 2].onHitEffectList.back().takeDamageList.push_back(takeDamageStack.back());
+	}
+	else
+	{
+		takeDamageDataList.push_back(takeDamageStack.back());
+	}
 	takeDamageStack.pop_back();
 	return ReturnValue;
 }
 
 RValue& ApplyOnHitEffectsBaseMobCreateBefore(CInstance* Self, CInstance* Other, RValue& ReturnValue, int numArgs, RValue** Args)
 {
+	takeDamageStack.back().preApplyOnHitEffectDamage = Args[0]->ToDouble();
 //	takeDamageStack.back().onHitEffectStack.push_back(applyOnHitEffectWrapper());
 	return ReturnValue;
 }

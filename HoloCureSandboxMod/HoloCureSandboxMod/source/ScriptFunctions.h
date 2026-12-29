@@ -10,11 +10,14 @@ struct damageData
 	double curFrameDamage;
 };
 
+struct trackTakeDamageData;
+
 struct onHitEffectData
 {
 	std::string name;
 	double beforeApplyDamage;
 	double afterApplyDamage;
+	std::vector<trackTakeDamageData> takeDamageList;
 
 	onHitEffectData() : beforeApplyDamage(0), afterApplyDamage(0)
 	{
@@ -29,6 +32,8 @@ struct trackTakeDamageData
 {
 	int frameNum = 0;
 	std::string attackID;
+	double originalTakeDamage = -2;
+	double preApplyOnHitEffectDamage = -2;
 	
 	std::vector<onHitEffectData> onHitEffectList;
 };
