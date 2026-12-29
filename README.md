@@ -4,7 +4,7 @@ A Holocure mod that adds sandbox tools to make it easier to track dps and create
 - Run `AurieManager.exe` and uninstall Aurie from `HoloCure.exe`
     - The latest version of Aurie is moving away from AurieManager and is instead patching the game to run the mods. This has the benefit of not requiring admin privileges anymore and easily disabling mods by deleting the mods folder or replacing the original exe without crashing.
 # Normal installation steps
-- Download `HoloCureSandboxMod.dll` and `CallbackManagerMod.dll` from the latest version of the mod https://github.com/PippleCultist/HoloCureMultiplayerMod/releases
+- Download `HoloCureSandboxMod.dll` and `CallbackManagerMod.dll` from the latest version of the mod https://github.com/PippleCultist/HoloCureSandboxMod/releases
 - Download `AurieInstaller.exe` from the latest version of Aurie https://github.com/AurieFramework/Aurie/releases
 - Launch `AurieInstaller.exe`, click `Find my game!`, and select `HoloCure.exe`
     - You can find `HoloCure.exe` through Steam by clicking `Browse local files`
